@@ -1,5 +1,5 @@
 # ===== Builder stage =====
-FROM python:3.12 AS builder
+FROM python:3.14 AS builder
 
 # Install uv
 # Ref: https://docs.astral.sh/uv/guides/integration/docker/#installing-uv
@@ -40,7 +40,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --package app
 
 # ===== Runtime stage =====
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 # Install runtime system dependencies:
 # - curl: required by Docker healthcheck
